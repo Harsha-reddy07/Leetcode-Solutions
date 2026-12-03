@@ -14,24 +14,26 @@
  * }
  */
 class BSTIterator {
-    List<Integer> list = new ArrayList<>();
-    int index = 0;
-    public void inorder(TreeNode root, List<Integer> list){
-        if(root == null) return;
-        inorder(root.left,list);
-        list.add(root.val);
-        inorder(root.right,list);
+    Stack<TreeNode> stack = new Stack<>();
+    void pushLeft(TreeNode node){
+        while(node != null){
+            stack.push(node);
+            node = node.left;
+        }
     }
     public BSTIterator(TreeNode root) {
-        inorder(root,list);
+        pushLeft(root);
     }
     
     public int next() {
-        return list.get(index++);
+        TreeNode node = stack.pop();
+        int nextVal = node.val;
+        pushLeft(node.right);
+        return nextVal;
     }
     
     public boolean hasNext() {
-        return index < list.size();
+        return !stack.isEmpty();
     }
 }
 
